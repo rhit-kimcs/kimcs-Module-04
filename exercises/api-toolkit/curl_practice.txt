@@ -1,0 +1,49 @@
+# curl Practice Reference
+# Exercise: Build Your API Testing Toolkit
+# Module 4 — REST API Fundamentals, Lesson 10
+
+# Fill in the expected output for each command after running it in your terminal.
+# Make sure your virtual environment is active (even for curl — it's a separate tool
+# but run from the same terminal).
+
+# ============================================================
+# COMMAND 1: GET all users (formatted output)
+# ============================================================
+# Run this:
+curl https://jsonplaceholder.typicode.com/users | python3 -m json.tool
+
+# What I got:
+# (paste or describe the output here)
+
+# ============================================================
+# COMMAND 2: GET user 3's todos
+# ============================================================
+# Run this:
+curl "https://jsonplaceholder.typicode.com/todos?userId=3"
+
+# What I got:
+# (paste or describe the output here)
+# How many todos does user 3 have?
+
+# ============================================================
+# COMMAND 3: POST a new post
+# ============================================================
+# Run this:
+curl -X POST https://jsonplaceholder.typicode.com/posts \
+  -H "Content-Type: application/json" \
+  -d '{"title": "My Test Post", "body": "Hello from curl!", "userId": 1}'
+
+# What I got:
+# (paste the response here)
+# What id was returned?
+
+# ============================================================
+# COMMAND 4: Show response headers only (-I flag)
+# ============================================================
+# Run this:
+curl -I https://jsonplaceholder.typicode.com/posts/1
+
+# What I got:
+# (paste the headers here)
+# What was the Content-Type?
+# What caching headers did you see?

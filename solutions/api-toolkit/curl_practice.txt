@@ -1,0 +1,121 @@
+# API Testing Toolkit — curl Commands Reference
+# Exercise: Build Your API Testing Toolkit
+# Module 4 — REST API Fundamentals, Lesson 10
+
+# curl is a command-line tool for making HTTP requests.
+# It's the fastest way to test an API endpoint without writing any code.
+# Every developer uses it for quick checks and debugging.
+
+# ============================================================
+# COMMAND 1: GET all users (formatted JSON output)
+# ============================================================
+
+curl https://jsonplaceholder.typicode.com/users | python3 -m json.tool
+
+# Expected output (first user, truncated):
+# [
+#   {
+#     "id": 1,
+#     "name": "Leanne Graham",
+#     "username": "Bret",
+#     "email": "Sincere@april.biz",
+#     "address": {
+#       "street": "Kulas Light",
+#       "city": "Gwenborough",
+#       ...
+#     },
+#     "phone": "1-770-736-0988 x56442",
+#     "website": "hildegard.org",
+#     "company": { ... }
+#   },
+#   ... (9 more users)
+# ]
+
+# Notes:
+#   | python3 -m json.tool   — pipes the output to Python's JSON pretty-printer
+#   Without it, the output is one long line that's hard to read
+#   In modern terminals: jq . is even better (if installed: brew install jq)
+
+# ============================================================
+# COMMAND 2: GET user 3's todos (query parameter)
+# ============================================================
+
+curl "https://jsonplaceholder.typicode.com/todos?userId=3"
+
+# Note: Quote the URL when it contains & (shell would interpret & as "run in background")
+
+# Expected output (first item):
+# [
+#   {
+#     "userId": 3,
+#     "id": 41,
+#     "title": "culpa supply chain management",
+#     "completed": false
+#   },
+#   ... (19 more todos for user 3)
+# ]
+
+# ============================================================
+# COMMAND 3: POST a new post with custom title/body
+# ============================================================
+
+curl -X POST https://jsonplaceholder.typicode.com/posts \
+  -H "Content-Type: application/json" \
+  -d '{"title": "My API Test Post", "body": "Testing the POST method with curl", "userId": 1}'
+
+# -X POST        : specify the HTTP method (GET is default, so you need -X for others)
+# -H "..."       : add a request header
+# -d '...'       : request body data (the JSON payload)
+
+# Expected output:
+# {
+#   "title": "My API Test Post",
+#   "body": "Testing the POST method with curl",
+#   "userId": 1,
+#   "id": 101
+# }
+
+# Note: JSONPlaceholder always returns id=101 for new posts — it's a sandbox,
+# not a real database. Real APIs would return a newly generated unique ID.
+
+# ============================================================
+# COMMAND 4: Show only response headers (-I flag)
+# ============================================================
+
+curl -I https://jsonplaceholder.typicode.com/posts/1
+
+# -I sends a HEAD request (like GET but only returns headers, no body)
+# Great for checking: Content-Type, caching, rate limits, server info
+
+# Expected output:
+# HTTP/2 200
+# date: Wed, 15 Mar 2024 14:30:00 GMT
+# content-type: application/json; charset=utf-8
+# content-length: 292
+# x-powered-by: Express
+# vary: Origin, Accept-Encoding
+# access-control-allow-credentials: true
+# cache-control: max-age=43200
+# pragma: no-cache
+# expires: -1
+# x-content-type-options: noSniff
+# etag: W/"124-yiKdLzqO5gfBrJFrcdJ8Yq0LGnU"
+# via: 1.1 vegur
+
+# ============================================================
+# USEFUL curl FLAGS CHEAT SHEET
+# ============================================================
+
+# -X METHOD          : HTTP method (GET, POST, PUT, PATCH, DELETE)
+# -H "Key: Value"    : Add a request header
+# -d '...'           : Request body (use with -H "Content-Type: application/json")
+# -I                 : HEAD request (headers only)
+# -v                 : Verbose — show full request AND response headers
+# -s                 : Silent — suppress progress bar (useful in scripts)
+# -o file.json       : Save response body to a file
+# --max-time 10      : Timeout after 10 seconds
+
+# Full verbose example (shows everything):
+# curl -v -X POST https://jsonplaceholder.typicode.com/posts \
+#   -H "Content-Type: application/json" \
+#   -d '{"title": "test"}' 2>&1 | head -40
