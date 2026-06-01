@@ -24,7 +24,12 @@ class APIClient:
 
     def __init__(self, base_url: str, default_headers: dict = None):
         # TODO: implement
-        pass
+        self.base_url = base_url
+        self.default_headers = default_headers
+        self.session = requests.Session()
+        if default_headers:
+            self.session.headers.update(default_headers)
+        self.session.headers.update({"Content-Type": "application/json"})
 
     def _url(self, path: str) -> str:
         """Combine base_url with a path."""

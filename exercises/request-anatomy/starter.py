@@ -38,26 +38,48 @@ def display_anatomy(response, label):
 
     print(f"\n--- REQUEST ---")
     # TODO: print method + URL
+    print(f"{req.method} {req.url}")
     # TODO: print all request headers
+    for header, value in req.headers.items():
+        print(f"{header}: {value}")
     # TODO: print request body (if any)
+    if req.body:
+        try:
+            parsed = json.loads(req.body)
+            print(json.dumps(parsed, indent=4))
+        except (json.JSONDecodeError, TypeError):
+            print(req.body)
 
     print(f"\n--- RESPONSE ---")
     # TODO: print status code + reason
+    print(f"{response.status_code} {response.reason}")
     # TODO: print elapsed time in ms
+    print(f"{response.elapsed.total_seconds() * 1000:.0f}ms")
     # TODO: print key response headers
+    for header in ["Content-Type", "Content-Length", "ETag", "Cache-Control"]:
+        value = response.headers.get(header)
+        if value:
+            print(f"{header}: {value}")
     # TODO: print response body (pretty-printed)
+    print(json.dumps(response.json(), indent=4))
 
 # ============================================================
 # Make 3 requests and display their anatomy
 # ============================================================
 
 print_separator("REQUEST 1: GET /users/1")
+response = requests.get(f"{BASE_URL}/users/1")
 # TODO: Make the request and call display_anatomy()
+display_anatomy(response, "GET User")
 
 print_separator("REQUEST 2: POST /posts")
 # TODO: POST with json body {"title": "...", "body": "...", "userId": 1}
+response = requests.post(f"{BASE_URL}/posts", json={"title": "...", "body": "...", "userId": 1})
 # TODO: call display_anatomy()
+display_anatomy(response, "POST new post")
 
 print_separator("REQUEST 3: PATCH /posts/1")
 # TODO: PATCH with json body {"title": "Updated Title"}
+response = requests.patch(f"{BASE_URL}/posts/1", json={"title": "Updated Title"})
 # TODO: call display_anatomy()
+display_anatomy(response, "PATCH post title")

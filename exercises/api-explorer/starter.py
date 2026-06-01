@@ -34,6 +34,12 @@ BASE_URL = "https://jsonplaceholder.typicode.com"
 print("TASK 1: All Users")
 print("-" * 40)
 # Your code here
+response = requests.get(f"{BASE_URL}/users")
+print(f"Status code: {response.status_code}")
+print(f"Number of users: {len(response.json())}")
+for user in response.json():
+    print(f"Name: {user['name']}")
+    print(f"Email: {user['email']}")
 
 # ============================================================
 # TASK 2: GET posts by user #3
@@ -46,6 +52,11 @@ print("-" * 40)
 print("\nTASK 2: Posts by User #3")
 print("-" * 40)
 # Your code here
+response = requests.get(f"{BASE_URL}/posts", params={"userId": 3})
+print(f"Status code: {response.status_code}")
+print(f"Number of posts: {len(response.json())}")
+for post in response.json():
+    print(f"Title: {post['title']}")
 
 # ============================================================
 # TASK 3: GET comments on post #1 (nested resource)
@@ -58,6 +69,12 @@ print("-" * 40)
 print("\nTASK 3: Comments on Post #1")
 print("-" * 40)
 # Your code here
+response = requests.get(f"{BASE_URL}/posts/1/comments")
+print(f"Status code: {response.status_code}")
+print(f"Number of comments: {len(response.json())}")
+for comment in response.json():
+    print(f"Email: {comment['email']}")
+    print(f"Body: {comment['body'][:60]}...")
 
 # ============================================================
 # TASK 4: POST a new post
@@ -72,6 +89,15 @@ print("-" * 40)
 print("\nTASK 4: Create a New Post (POST)")
 print("-" * 40)
 # Your code here
+new_post = {
+    "title": "My First Post",
+    "body": "This is my first post",
+    "userId": 1
+}
+response = requests.post(f"{BASE_URL}/posts", json=new_post)
+print(f"Status code: {response.status_code}")
+print(f"ID: {response.json()['id']}")
+print(f"Title: {response.json()['title']}")
 
 # Expected output example:
 # TASK 1: All Users
